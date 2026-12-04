@@ -1,0 +1,35 @@
+[
+ {
+  "prompt": "Strona kancelarii adwokackiej Mateusza Jaguszewskiego, Poznań i Olsztyn, przystępny język, bezpłatna rozmowa wstępna, baza wiedzy, e-book o służebności przesyłu",
+  "shape": "Split Studio",
+  "theme": "loom",
+  "axes": "light/roman-serif/cool",
+  "hero": "Stage",
+  "nav": "slab",
+  "footer": "letter close",
+  "imagery": "photographs, the user's own 2 (portraits); a Hairline Elevator figure as the process diagram",
+  "photos": [],
+  "entry": "the portrait beside the headline, the 15-minute call as a ruled fact row under the actions",
+  "fingerprint": "Hanging|Asymmetric spans|Hairline|Solid|Margin-aligned|None",
+  "sections": [
+   "Hero (Stage, portrait)",
+   "Rows (practice areas)",
+   "Band paper-2 (15 min as a figure)",
+   "Split (four stages beside the Elevator figure)",
+   "Rows (knowledge index)",
+   "Split (address, hours, consent map)",
+   "Form beside the second portrait",
+   "Letter close"
+  ],
+  "signature": "the free 15-minute call set as a figure, 15 min and 0 zł in Caslon at display size",
+  "waived": [
+   "80",
+   "39b",
+   "85"
+  ],
+  "draw": "caac95",
+  "job": "book",
+  "date": "2026-12-04",
+  "mode": "build"
+ }
+]

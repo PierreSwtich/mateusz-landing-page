@@ -1,0 +1,4 @@
+/* Imported first, on its own, so the bundler cannot hoist anything above it.
+   Astryx ships its reset and components in layers; Hallmark's page CSS sits in a later layer
+   and therefore wins over component defaults without specificity games. */
+@layer reset, astryx-base, astryx-theme, hallmark;

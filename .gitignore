@@ -32,3 +32,10 @@ hairline-*-look.png
 # OS / editor
 .DS_Store
 Thumbs.db
+
+# hallmark working files (keep log.json, salt, preflight)
+.hallmark/lint*.txt
+.hallmark/*.mjs
+.hallmark/*.log
+.hallmark/t.css
+.next-dev.log

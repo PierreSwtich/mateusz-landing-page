@@ -36,7 +36,7 @@ Upstream clones live in `vendor/` (gitignored). `node scripts/setup.mjs` re-clon
 
 Hallmark Floor 1 wants every colour and font behind a token at `:root`. Astryx wants palettes to go through its theme, never `:root` overrides of its own variables. Both hold:
 
-- `tokens.css` (written by `theme.mjs scaffold`) is the single source. Names are by role: `--color-ink`, `--color-paper`, `--color-accent`.
+- `app/tokens.css` (written by `theme.mjs scaffold`, with `app/base.css` and `app/site.css` beside it) is the single source. Names are by role: `--color-ink`, `--color-paper`, `--color-accent`.
 - The Astryx theme extension in `astryx-themes.js` maps Astryx variables to those tokens, for example `--color-primary: var(--color-accent)`. No component carries a literal colour.
 - Hairline reads the same tokens through its six `--hairline-*` properties, set on the figure's wrapper. `--hairline-plate` must equal the hero's paper colour.
 - Fonts: at most two families, declared once in `tokens.css`, consumed by Astryx through the theme.
@@ -56,13 +56,25 @@ Hallmark Floor 1 wants every colour and font behind a token at `:root`. Astryx w
 ## Commands
 
 ```
+npm run dev                dev server on :3000 (Hallmark render lint needs it)
+npm run build              static export to out/
+npm run theme:build        rebuild themes/loom.css after editing themes/loom.ts
+npm run images             web sizes of the photographs in public/images/source
 npm run setup              clone vendor repos, sync skills, validate Hallmark
 npm run skills:sync        re-copy skills from vendor/ (and rewrite astryx-project)
 npm run hallmark:validate  Hallmark refcheck + 51 theme files
-npm run hallmark:lint -- <files> --render [--url http://localhost:3000/]
+npm run hallmark:lint -- <page.tsx> --render --url http://localhost:3000/<route>/   (add app/prose.css for bio, articles, legal pages)
 npm run hallmark:theme -- deal|draw|scaffold|photos|log ...
 npm run astryx -- <cmd>    Astryx CLI without npx path issues
 ```
+
+## Hallmark in this Next.js project
+
+- The stamp block at the top of `app/site.css` is also inlined into `<head>` by `app/layout.tsx`, because the render tier only reads the first 4000 characters of a stylesheet and Next bundles everything into one. Edit the stamp in `site.css` only.
+- Inner pages declare their head posture per route inside the stamp's `hero:` field (`Banner (/kontakt)`); add an entry for every new route, articles included.
+- `design.md` at the root locks the system: later `/hallmark` runs read it and deal no theme.
+- sloplint groups a document with the CSS files in its own directory, so the three Hallmark stylesheets live in `app/` beside `layout.tsx`. Never lint `app/globals.css`: it drags the Astryx theme CSS in and every literal colour there fails gate 48.
+- Gate 77 (section count) warns on every inner page; they are inner pages, not landing pages, and the warning is dismissed as such.
 
 ## Licences to respect
 

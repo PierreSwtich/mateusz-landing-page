@@ -1,0 +1,10 @@
+/* The inner pages' head: a Banner, half a screen tall, the first section above the fold. The posture is declared per route in site.css's stamp. */
+.page-head { padding-block: var(--space-3xl) var(--space-2xl); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); align-items: end; }
+.page-head + .section--s { padding-top: var(--space-xl); }
+.page-head h1 { grid-column: 1 / 10; font-size: var(--text-display); }
+.page-head .lead { grid-column: 1 / 8; color: var(--color-muted); }
+.page-head .byline { grid-column: 1 / 8; }
+@media (max-width: 60rem) {
+  .page-head { grid-template-columns: minmax(0, 1fr); padding-block: var(--space-2xl); }
+  .page-head h1, .page-head .lead, .page-head .byline { grid-column: auto; }
+}

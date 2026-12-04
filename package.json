@@ -6,10 +6,16 @@
   "scripts": {
     "setup": "node scripts/setup.mjs",
     "astryx": "node node_modules/@astryxdesign/cli/clients/cli/bin/astryx.mjs",
-    "hallmark:lint": "node .claude/skills/hallmark/scripts/sloplint.mjs",
+    "hallmark:lint": "node .claude/skills/hallmark/scripts/sloplint.mjs app/site.css app/tokens.css app/base.css app/layout.tsx app/page.tsx components --genre editorial",
     "hallmark:theme": "node .claude/skills/hallmark/scripts/theme.mjs",
     "hallmark:validate": "node scripts/setup.mjs --validate",
-    "skills:sync": "node scripts/setup.mjs --sync"
+    "skills:sync": "node scripts/setup.mjs --sync",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "npx serve out",
+    "typecheck": "tsc --noEmit",
+    "theme:build": "astryx theme build themes/loom.ts",
+    "images": "node scripts/images.mjs"
   },
   "devDependencies": {
     "@astryxdesign/cli": "^0.7.18",
