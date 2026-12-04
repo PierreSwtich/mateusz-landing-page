@@ -1,0 +1,34 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# vendored upstream repos (re-clone with: node scripts/setup.mjs)
+vendor/
+
+# env and secrets
+.env
+.env.*
+!.env.example
+
+# build output
+.next/
+out/
+dist/
+.turbo/
+.vercel/
+
+# hallmark render artefacts (keep .hallmark/log.json and preflight.json)
+.hallmark/screens/
+.hallmark/*.png
+.hallmark/*.jpg
+
+# unslop story renders
+unslop-story/
+unslop-story.mp4
+
+# hairline look sheets
+hairline-*-look.png
+
+# OS / editor
+.DS_Store
+Thumbs.db

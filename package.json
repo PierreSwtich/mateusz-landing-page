@@ -1,0 +1,35 @@
+{
+  "name": "mateusz-landing-page",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "astryx": "node node_modules/@astryxdesign/cli/clients/cli/bin/astryx.mjs",
+    "hallmark:lint": "node .claude/skills/hallmark/scripts/sloplint.mjs",
+    "hallmark:theme": "node .claude/skills/hallmark/scripts/theme.mjs",
+    "hallmark:validate": "node scripts/setup.mjs --validate",
+    "skills:sync": "node scripts/setup.mjs --sync"
+  },
+  "devDependencies": {
+    "@astryxdesign/cli": "^0.7.18",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "puppeteer-core": "^26.0.0",
+    "sharp": "^0.35.6",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@astryxdesign/core": "^0.7.18",
+    "@astryxdesign/theme-neutral": "^0.7.18",
+    "@heroicons/react": "^2.2.0",
+    "@lucasmarkes/hairline": "^0.5.1",
+    "@stylexjs/stylex": "^0.19.2",
+    "gray-matter": "^4.0.3",
+    "marked": "^18.4.0",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
