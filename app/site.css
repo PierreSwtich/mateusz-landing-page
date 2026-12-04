@@ -10,7 +10,7 @@
 /* Hallmark · dismissed 25 · the two billing lines are one-sentence statements under Caslon heads at 32ch, a lede measure, not running prose */
 /* Hallmark · answered F15 · the hero, the splits and the close share the 96px column gap; the 64px is the article grid's row gap and the 24px the slab's link row, neither a section column */
 /* Hallmark · finish-review: subagent · 7 findings · 7 resolved (the map well became a consent row under ruled facts, the 15 minutes echo cut to the hero row and the figure, Polish field hints through Astryx i18n, a paper step and varied gaps between the lower sections, a caption that states the four stages, the map control as the 2px link, two heads given their nouns) · gap: none
-/* Hallmark · waive 49b · kancelaria@adwokat-jaguszewski.pl is the firm's real address and cannot shorten; it wraps once at 320px and nowhere wider */
+/* Hallmark · waive 49b · the firm's real e-mail address kancelaria@adwokat-jaguszewski.pl, wrapping once at 320px and nowhere wider · an address cannot shorten, and one wrap at the narrowest phone is within the guard's two lines */
 /* Hallmark · answered F4 · Astryx ships a destructive button recipe in its stylesheet; the page renders one filled primary, the indigo .btn */
 
 :root { --nav-h: 72px; --book-h: 56px; }
@@ -141,6 +141,7 @@ html, body { overflow-x: clip; }
 .map-row { display: flex; align-items: baseline; gap: var(--space-lg); flex-wrap: wrap; margin-top: var(--space-xl); }
 .map-row__note { font-size: var(--text-sm); color: var(--color-muted); }
 button.link { background: none; border: 0; border-bottom: 2px solid currentColor; cursor: pointer; font: inherit; font-weight: 500; }
+.map-row .link { min-height: 44px; display: inline-flex; align-items: center; }
 
 /* ---------- the close: the form beside the second portrait ---------- */
 .close { display: grid; grid-template-columns: 7fr 5fr; gap: var(--space-3xl); align-items: start; }
