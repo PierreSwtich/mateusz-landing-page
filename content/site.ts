@@ -17,6 +17,7 @@ export const site = {
     mapsQuery: "Mostowa 35/3, 61-854 Poznań",
   },
   secondCity: "Olsztyn",
+  hoursShort: "pon. do czw. 9:00 do 17:00, pt. 9:00 do 15:00",
   hours: [
     { days: "Poniedziałek do czwartku", time: "9:00 do 17:00" },
     { days: "Piątek", time: "9:00 do 15:00" },

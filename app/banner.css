@@ -1,10 +1,54 @@
-/* The inner pages' head: a Banner, half a screen tall, the first section above the fold. The posture is declared per route in site.css's stamp. */
-.page-head { padding-block: var(--space-3xl) var(--space-2xl); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); align-items: end; }
-.page-head + .section--s { padding-top: var(--space-xl); }
-.page-head h1 { grid-column: 1 / 10; font-size: var(--text-display); }
-.page-head .lead { grid-column: 1 / 8; color: var(--color-muted); }
-.page-head .byline { grid-column: 1 / 8; }
-@media (max-width: 60rem) {
-  .page-head { grid-template-columns: minmax(0, 1fr); padding-block: var(--space-2xl); }
-  .page-head h1, .page-head .lead, .page-head .byline { grid-column: auto; }
+/* The inner pages' head: a Banner in the dark of the standing portrait, the beam entering at the lower right. The posture is declared per route in site.css's stamp. */
+.page-head { position: relative; overflow: hidden; display: flex; align-items: flex-end; min-height: clamp(260px, 38svh, 360px); padding: calc(var(--nav-h) + var(--space-xl)) var(--gutter) var(--space-xl); background: var(--color-night); color: var(--color-light); }
+.page-head :focus-visible { outline-color: var(--color-light); }
+.page-head__text { position: relative; z-index: 2; display: grid; gap: var(--space-md); min-width: 0; }
+.page-head h1 { max-width: 16ch; font-size: clamp(2.5rem, 6.2vw, 6rem); line-height: 1; }
+.page-head .lead, .page-head .byline { color: var(--color-light-2); }
+.page-head__cut { right: 0; bottom: -1px; width: 34vw; }
+.page-head__pole { position: absolute; right: 12%; bottom: 0; height: 86%; }
+.page-head--walnut, .page-head--pole { background: var(--color-walnut-deep); }
+.page-head--pole { background: linear-gradient(var(--beam-a), var(--color-walnut-deep) 50%, var(--color-walnut) calc(50% + 1px)); }
+.page-head--walnut .page-head__mark { fill: var(--color-walnut); }
+.page-head--walnut .lead, .page-head--pole .lead { color: var(--color-walnut-soft); }
+/* articles and legal texts: a night strip under the header, then paper */
+.page-head--plain { min-height: 0; padding: calc(var(--nav-h) + var(--space-2xl)) var(--gutter) 0; background: linear-gradient(var(--color-night) var(--nav-h), var(--color-paper) 0); color: var(--color-ink); }
+.page-head--plain h1 { max-width: 22ch; font-size: clamp(2.375rem, 4.6vw, 4.5rem); line-height: 1.04; }
+.page-head--plain .lead, .page-head--plain .byline { color: var(--color-ink-2); }
+.page-head--plain :focus-visible { outline-color: var(--color-focus); }
+/* the booking page: the figure of the call */
+.page-head .num b { font-size: clamp(8rem, 38vw, 11rem); }
+.page-head .num span { font-size: clamp(2rem, 8vw, 3rem); }
+.page-head--call .photo { display: none; }
+.page-head--call h1 { max-width: none; font-size: clamp(2.25rem, 4.2vw, 4rem); margin-top: var(--space-md); }
+.page-head--portrait { flex-direction: column; align-items: stretch; justify-content: flex-end; padding-top: var(--nav-h); }
+.page-head__mark { position: absolute; right: -14vw; top: 8%; width: 92vw; fill: var(--color-night-2); }
+.page-head--portrait .photo { display: block; position: relative; height: 92vw; margin-inline: calc(-1 * var(--gutter)); mask: linear-gradient(var(--color-ink) 70%, transparent); }
+.page-head--portrait .photo > img { height: auto; }
+.page-head--portrait .page-head__text { margin-top: calc(-1 * var(--space-lg)); }
+@media (min-width: 64rem) {
+  .page-head { min-height: clamp(380px, 52svh, 500px); padding-bottom: var(--space-2xl); }
+  .page-head__text { gap: var(--space-lg); }
+  .page-head__cut { width: 42vw; }
+  .page-head__mark { right: 3vw; top: 6%; width: 52vw; }
+  .page-head--pole { min-height: clamp(520px, 72svh, 720px); }
+  .page-head--pole .page-head__text { max-width: 58vw; }
+  .page-head__pole { right: 14%; }
+  .page-head--plain { min-height: 0; padding-bottom: 0; }
+  .page-head--portrait, .page-head--call { min-height: clamp(560px, 84svh, 820px); }
+  .page-head--call .num b { font-size: min(19vw, 21rem); }
+  .page-head--call .num span { font-size: clamp(2.5rem, 4vw, 4.5rem); }
+  .page-head--portrait .photo, .page-head--call .photo { display: block; position: absolute; inset: 0 0 0 auto; height: auto; width: 52vw; margin: 0; mask: none; }
+  .page-head--portrait .photo > img, .page-head--call .photo > img { width: auto; inset: 0 auto auto 0; height: 150%; max-width: none; mask: linear-gradient(90deg, transparent, var(--color-ink) 14%, var(--color-ink) 80%, transparent); }
+  .page-head--portrait .page-head__cut, .page-head--call .page-head__cut { z-index: 1; width: 34vw; }
 }
+/* a phone on its side */
+@media (orientation: landscape) and (max-height: 32rem) and (max-width: 63.99rem) {
+  .page-head--portrait { min-height: 100svh; }
+  .page-head--portrait .photo { position: absolute; inset: var(--nav-h) 0 0 auto; width: 44vw; height: auto; margin: 0; mask: linear-gradient(90deg, transparent, var(--color-ink) 18%); }
+  .page-head--portrait .page-head__text { max-width: 50vw; margin: 0; }
+}
+/* the light below the beam takes the ground of what follows */
+.page-head:has(+ .feature) .page-head__cut { --to: var(--color-night); }
+@media (min-width: 64rem) { .page-head:has(+ .climb) .page-head__cut { --to: var(--color-paper-2); } }
+@media (max-width: 63.99rem) { .page-head:has(+ .contact) .page-head__cut { --to: var(--color-paper-2); } }
+.page-head:last-child .page-head__cut { display: none; }

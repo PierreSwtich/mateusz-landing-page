@@ -1,183 +1,201 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMeta } from "@/lib/meta";
+import { Pole } from "@/components/Pole";
+import { Steady } from "@/components/Steady";
 import { Portrait } from "@/components/Portrait";
-import { ProcessFigure } from "@/components/ProcessFigure";
-import { MapEmbed } from "@/components/MapEmbed";
 import { LeadForm } from "@/components/LeadForm";
+import { JmMark } from "@/components/JmMark";
+import { StageList, Billing } from "@/components/Stages";
 import { areas } from "@/content/areas";
-import { stages } from "@/content/process";
+import { career } from "@/content/about";
 import { site, bookingHref } from "@/content/site";
-import { getArticles, formatDate } from "@/lib/content";
+
+const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.address.mapsQuery)}`;
+
+export const metadata: Metadata = pageMeta("/");
 
 export default function Home() {
-  const articles = getArticles().slice(0, 2);
   return (
-    <>
-      <section className="hero container" aria-labelledby="hero-head">
-        <div className="hero__grid">
-          <div className="hero__text">
-            <h1 id="hero-head">Najpierw rozmowa, potem sprawa.</h1>
-            <p className="lead">Adwokat w Poznaniu i Olsztynie. Sprawy rodzinne, karne, cywilne, spadkowe, po ludzku.</p>
-            <p className="hero__actions">
-              <Link href={bookingHref} className="btn">
-                Umów bezpłatną rozmowę
-              </Link>
-              <Link href="/czym-sie-zajmuje/" className="link">
-                Czym się zajmuję
-              </Link>
-            </p>
-            <p className="hero__fact">
-              <b>
-                15 <small>min</small>
-              </b>
-              <span>Rozmowa wstępna bez opłaty, zanim o czymkolwiek zdecydujesz.</span>
-            </p>
-          </div>
-          <div className="hero__photo">
-            <Portrait which="siedzi" slot="hero" priority position="50% 18%" />
-          </div>
+    <div className="home">
+      <section className="hero" aria-labelledby="hero-head">
+        <div className="hero__pic">
+          <Portrait which="siedzi" slot="hero" priority sizes="(min-width: 64rem) 55vw, 150vw" />
         </div>
-      </section>
-
-      <section className="section container" aria-labelledby="areas-head">
-        <header className="head">
-          <h2 id="areas-head">Rozwód, spadek, słup na działce</h2>
-          <p className="lead">Siedem obszarów dla osób i firm, w Poznaniu, Olsztynie i online.</p>
-        </header>
-        <ul className="rows">
-          {areas.map((a) => (
-            <li key={a.slug}>
-              <h3>
-                <Link href={a.slug === "sluzebnosc-przesylu" ? "/sluzebnosc-przesylu/" : `/czym-sie-zajmuje/#${a.slug}`}>{a.title}</Link>
-              </h3>
-              <p>{a.line}</p>
-              <span className="rows__meta">
-                {a.audience === "osoby" ? "osoby prywatne" : a.audience === "firmy" ? "firmy" : "osoby i firmy"}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="section--s well" aria-labelledby="offer-head">
-        <div className="container offer">
-          <p className="offer__figure">
-            <b>
-              15 <small>min</small>
-            </b>
-            <span>0 zł</span>
+        <div className="hero__ground" />
+        <div className="cut hero__cut" />
+        <div className="hero__text">
+          <h1 id="hero-head">
+            Najpierw rozmowa, <br />
+            potem sprawa.
+          </h1>
+          <p className="lead">
+            Adwokat w Poznaniu i Olsztynie. Rozmowa wstępna trwa do 15 minut i jest bezpłatna.
           </p>
-          <div className="offer__text">
-            <h2 id="offer-head">Rozmowa wstępna, zanim cokolwiek zapłacisz</h2>
-            <p className="lead">
-              Opowiadasz, o co chodzi. Mówię, czy mogę pomóc i jakich kosztów się spodziewać. Decyzję podejmujesz po rozmowie.
-            </p>
-            <p className="hero__actions">
-              <Link href={bookingHref} className="btn">
-                Umów rozmowę
-              </Link>
-              <Link href="/bezplatna-rozmowa/" className="link">
-                Jak to wygląda
-              </Link>
-            </p>
-          </div>
+          <p className="hero__do">
+            <Link href={bookingHref} className="btn" data-books>
+              Umów bezpłatną rozmowę
+            </Link>
+            <a href={site.phoneHref} className="hero__phone">
+              {site.phone}
+            </a>
+          </p>
         </div>
       </section>
 
-      <section className="section container" aria-labelledby="process-head">
-        <div className="split">
-          <div className="split__text">
-            <h2 id="process-head">Od rozmowy do wyroku lub ugody</h2>
-            <ol className="steps">
-              {stages.map((s) => (
-                <li key={s.n}>
-                  <div>
-                    <h3>{s.title}</h3>
-                    <p>{s.line}</p>
-                  </div>
+      <div className="matters">
+        <section className="areas" id="sprawy" aria-labelledby="areas-head">
+          <header className="areas__head">
+            <h2 id="areas-head">Z czym możesz przyjść</h2>
+            <p className="lead">Nie musisz wiedzieć, jaka to dziedzina prawa.</p>
+          </header>
+          <Steady className="index">
+            {areas.map((a, i) => (
+              <details key={a.slug} name="sprawy" open={i === 0}>
+                <summary>
+                  <h3>{a.title}</h3>
+                  <span className="index__sign" aria-hidden="true" />
+                </summary>
+                <div className="index__more">
+                  <ul>
+                    {a.points.map((p) => (
+                      <li key={p}>{p}</li>
+                    ))}
+                  </ul>
+                  {/* a plain link: a full navigation is what lights the chosen row there */}
+                  <a className="link" href={a.slug === "sluzebnosc-przesylu" ? "/sluzebnosc-przesylu/" : `/czym-sie-zajmuje/#${a.slug}`}>
+                    Co przygotować<span className="visually-hidden">: {a.title}</span>
+                  </a>
+                </div>
+              </details>
+            ))}
+          </Steady>
+        </section>
+
+        <section className="me" aria-labelledby="me-head">
+          <JmMark className="me__mark" />
+          <div className="me__text">
+            <h2 id="me-head">Tłumaczę prawo zwykłym językiem</h2>
+            <p className="me__lead">
+              Mówię wprost, co jest możliwe, co ryzykowne i ile to będzie kosztować.
+            </p>
+            <ol className="me__path">
+              {career.map((c) => (
+                <li key={c.year}>
+                  <b>{c.year}</b>
+                  <span>{c.what}</span>
                 </li>
               ))}
             </ol>
-            <p>
-              <Link href="/zasady-wspolpracy/" className="link">
-                Zasady współpracy
-              </Link>
+            <Link href="/o-mnie/" className="link">
+              Więcej o mnie
+            </Link>
+          </div>
+        </section>
+      </div>
+
+      <div className="scene">
+        <section className="call" id="rozmowa" aria-labelledby="call-head">
+          <p className="num">
+            <b>15</b>
+            <span>
+              minut <em>0 zł</em>
+            </span>
+          </p>
+          <h2 id="call-head">Rozmowa, zanim zdecydujesz</h2>
+          <dl className="call__how">
+            <dt>Ty opowiadasz</dt>
+            <dd>Co się stało i na jakim etapie jest sprawa.</dd>
+            <dt>Ja dopytuję</dt>
+            <dd>O daty, strony i pisma, które już przyszły.</dd>
+            <dt>Mówię, co dalej</dt>
+            <dd>Czy mogę się tym zająć i jakich kosztów się spodziewać.</dd>
+          </dl>
+          <p className="call__do">
+            <Link href={bookingHref} className="btn btn--light" data-books>
+              Umów bezpłatną rozmowę
+            </Link>
+          </p>
+          <p className="call__not">Telefonicznie, online albo w kancelarii. To jeszcze nie porada prawna.</p>
+        </section>
+        <div className="scene__pic">
+          <Portrait which="stoi" slot="scene" position="50% 0%" sizes="(min-width: 64rem) 60vw, 100vw" />
+        </div>
+        <div className="cut scene__cut" />
+        <section className="stages" aria-labelledby="stages-head">
+          <header className="stages__head">
+            <h2 id="stages-head">Co dalej, krok po kroku</h2>
+            <p className="lead">Zasady rozliczenia ustalamy i zapisujemy, zanim zacznę pracę.</p>
+            <Link href="/zasady-wspolpracy/" className="link">
+              Zasady współpracy
+            </Link>
+          </header>
+          <StageList />
+          <Billing />
+        </section>
+      </div>
+
+      <section className="know" aria-labelledby="know-head">
+        <Pole className="know__pole" />
+        <div className="know__in">
+          <div className="know__main">
+            <h2 id="know-head">Słup na Twojej działce? Sprawdź dokumenty.</h2>
+            <p className="lead">
+              Kiedy właścicielowi może należeć się wynagrodzenie. Na rozmowę przygotuj numer księgi wieczystej i zdjęcie.
             </p>
+            <Link href="/sluzebnosc-przesylu/" className="link">
+              Służebność przesyłu
+            </Link>
           </div>
-          <ProcessFigure />
-        </div>
-      </section>
-
-      <section className="section--s well" aria-labelledby="know-head">
-        <div className="container">
-        <header className="head">
-          <h2 id="know-head">Zanim zadzwonisz, poczytaj</h2>
-          <p className="lead">Krótkie wpisy i e-book do pobrania.</p>
-        </header>
-        <ul className="rows rows--lead">
-          <li>
+          <div className="know__more">
             <h3>
-              <Link href="/sluzebnosc-przesylu/">E-book: służebność przesyłu krok po kroku</Link>
+              <Link href="/baza-wiedzy/jak-przygotowac-sie-do-rozmowy/">Jak przygotować się do pierwszej rozmowy z adwokatem</Link>
             </h3>
-            <p>Co Ci się należy za słup albo rurę na działce. Zostaw e-mail, dostaniesz go pierwszy.</p>
-            <span className="rows__meta">w przygotowaniu</span>
-          </li>
-          {articles.map((a) => (
-            <li key={a.slug}>
-              <h3>
-                <Link href={`/baza-wiedzy/${a.slug}/`}>{a.title}</Link>
-              </h3>
-              <p>{a.lead}</p>
-              <span className="rows__meta">
-                <time dateTime={a.date}>{formatDate(a.date)}</time>
-              </span>
-            </li>
-          ))}
-        </ul>
-        <p className="after-rows">
-          <Link href="/baza-wiedzy/" className="link">
-            Cała baza wiedzy
-          </Link>
-        </p>
-        </div>
-      </section>
-
-      <section className="section--l container place" aria-labelledby="place-head">
-        <header className="head">
-          <h2 id="place-head">Kancelaria przy Mostowej</h2>
-          <p className="lead">Poniedziałek do czwartku 9:00 do 17:00, piątek 9:00 do 15:00. Olsztyn po umówieniu.</p>
-        </header>
-        <dl className="facts facts--wide">
-              <dt>Adres</dt>
-              <dd>
-                {site.address.street}, {site.address.postal} {site.address.city}
-              </dd>
-              <dt>Telefon</dt>
-              <dd>
-                <a href={site.phoneHref}>{site.phone}</a>
-              </dd>
-              <dt>E-mail</dt>
-              <dd>
-                <a href={`mailto:${site.email}`}>{site.email}</a>
-              </dd>
-              <dt>Instagram</dt>
-              <dd>
-                <a href={site.instagram.url} rel="noopener">
-                  {site.instagram.handle}
-                </a>
-              </dd>
-        </dl>
-        <MapEmbed />
-      </section>
-
-      <section className="section container" aria-labelledby="close-head">
-        <div className="close">
-          <div className="close__text">
-            <h2 id="close-head">Napisz, od czego zaczynamy</h2>
-            <LeadForm variant="kontakt" />
+            <p className="know__line">Cztery rzeczy, które warto mieć pod ręką.</p>
+            <Link href="/baza-wiedzy/" className="link">
+              Cała baza wiedzy
+            </Link>
           </div>
-          <Portrait which="stoi" slot="close" position="50% 15%" />
         </div>
       </section>
-    </>
+
+      <section className="contact" id="kontakt" aria-labelledby="contact-head">
+        <div className="contact__facts">
+          <h2 id="contact-head">Zadzwoń albo napisz</h2>
+          <a className="phone-big" href={site.phoneHref}>
+            {site.phone}
+          </a>
+          <a className="link" href={`mailto:${site.email}`}>
+            {site.email}
+          </a>
+          <div className="where">
+            <div>
+              <h3>Kancelaria przy Mostowej</h3>
+              <p className="where__line">
+                {site.address.street}
+                <br />
+                {site.address.postal} {site.address.city}
+              </p>
+              <a className="link" href={directions} rel="noopener">
+                Wyznacz trasę
+              </a>
+            </div>
+            <div>
+              <h3>Godziny</h3>
+              {site.hours.map((h) => (
+                <p className="where__line" key={h.days}>
+                  {h.days} {h.time}
+                </p>
+              ))}
+              <p className="where__line">Olsztyn po umówieniu</p>
+            </div>
+          </div>
+        </div>
+        <div className="contact__form">
+          <h3>Dwa zdania wystarczą</h3>
+          <LeadForm variant="kontakt" />
+        </div>
+      </section>
+    </div>
   );
 }

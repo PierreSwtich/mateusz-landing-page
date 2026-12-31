@@ -1,0 +1,2 @@
+/* The Astryx theme, loaded with the form that uses it and nowhere else. */
+@import "../themes/loom.css" layer(astryx-theme);

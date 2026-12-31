@@ -1,44 +1,73 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { Button } from "@astryxdesign/core/Button";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { TextArea } from "@astryxdesign/core/TextArea";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
+import { Providers } from "@/components/Providers";
 import { site } from "@/content/site";
+import "@astryxdesign/core/astryx.css";
+import "@/app/astryx-theme.css";
 
 type Variant = "kontakt" | "rozmowa" | "ebook" | "newsletter";
 
 const copy: Record<Variant, { submit: string; ok: string }> = {
   kontakt: { submit: "Wyślij wiadomość", ok: "Wiadomość dotarła. Odpowiem w dni robocze, zwykle tego samego dnia." },
   rozmowa: { submit: "Poproś o rozmowę", ok: "Prośba dotarła. Oddzwonię albo napiszę, żeby ustalić termin." },
-  ebook: { submit: "Wyślij mi e-book", ok: "Adres zapisany. E-book trafi do Ciebie, gdy tylko będzie gotowy." },
+  ebook: { submit: site.ebookFile ? "Wyślij mi e-book" : "Powiadom mnie", ok: "Adres zapisany. E-book trafi do Ciebie, gdy tylko będzie gotowy." },
   newsletter: { submit: "Zapisz mnie", ok: "Adres zapisany. Potwierdź zapis linkiem z wiadomości." },
 };
 
 export function LeadForm({ variant, topic }: { variant: Variant; topic?: string }) {
   const id = useId();
   const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
+  const [contact, setContact] = useState("");
   const [when, setWhen] = useState("");
   const [message, setMessage] = useState("");
   const [consent, setConsent] = useState(false);
   const [honey, setHoney] = useState("");
+  const [tries, setTries] = useState(0);
   const [state, setState] = useState<"idle" | "busy" | "sent" | "unsent" | "failed">("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const form = useRef<HTMLFormElement>(null);
+  const isPhone = (v: string) => /^[+\d][\d\s()-]*$/.test(v.trim()) && v.replace(/\D/g, "").length >= 9;
+  const isEmail = (v: string) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim());
 
+  // After a failed submit the first field with an error takes the focus.
+  useEffect(() => {
+    const field = Object.keys(errors).length ? form.current?.querySelector<HTMLElement>('[aria-invalid="true"]') : null;
+    if (field) {
+      // The fixed header would cover the field, so the page is moved by hand: the label stays in view too.
+      field.focus({ preventScroll: true });
+      const header = document.querySelector("header.top")?.getBoundingClientRect().height ?? 0;
+      window.scrollTo({ top: field.getBoundingClientRect().top + window.scrollY - header - 72, behavior: "instant" });
+    }
+    // Only a new submit moves focus; clearing one error while typing does not.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tries]);
+
+  const edit = (key: string, set: (v: string) => void) => (v: string) => {
+    set(v);
+    if (errors[key]) setErrors(({ [key]: _, ...rest }) => rest);
+  };
+
+  const consents = { ebook: "Chcę dostać e-mail, gdy e-book będzie gotowy. Zgodę mogę cofnąć w każdej chwili.", newsletter: "Chcę dostawać e-mailem informacje o nowych wpisach. Zgodę mogę cofnąć w każdej chwili." };
+  // Answering a message needs no consent (art. 6(1)(b) and (f), as the privacy policy says); sending e-mails later does.
+  const asks = variant === "ebook" || variant === "newsletter" ? consents[variant] : null;
   const needsName = variant === "kontakt" || variant === "rozmowa";
   const needsMessage = variant === "kontakt" || variant === "rozmowa";
 
   function validate() {
     const e: Record<string, string> = {};
     if (needsName && name.trim().length < 2) e.name = "Wpisz imię, żebym wiedział, do kogo piszę.";
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) e.email = "Ten adres wygląda na niepełny. Wpisz go jak imie@domena.pl.";
+    if (needsName ? !isEmail(contact) && !isPhone(contact) : !isEmail(contact))
+      e.contact = needsName ? "Wpisz numer telefonu albo adres e-mail." : contact.trim() === "" ? "Wpisz adres e-mail." : "Ten adres wygląda na niepełny. Wpisz go jak imie@domena.pl.";
     if (needsMessage && message.trim().length < 10) e.message = "Napisz w dwóch zdaniach, o co chodzi.";
-    if (!consent) e.consent = "Bez zgody nie mogę przetworzyć wiadomości.";
+    if (asks && !consent) e.consent = "Bez zgody nie mogę wysyłać Ci e-maili.";
     setErrors(e);
+    setTries((n) => n + 1);
     return Object.keys(e).length === 0;
   }
 
@@ -59,11 +88,11 @@ export function LeadForm({ variant, topic }: { variant: Variant; topic?: string 
           formularz: variant,
           temat: topic ?? "",
           imie: name,
-          email,
-          telefon: phone,
+          email: isEmail(contact) ? contact.trim() : "",
+          telefon: isEmail(contact) ? "" : contact.trim(),
           termin: when,
           wiadomosc: message,
-          zgoda: consent ? "tak" : "nie",
+          ...(asks ? { zgoda: consent ? asks : "nie" } : {}),
           strona: typeof window !== "undefined" ? window.location.pathname : "",
         }),
       });
@@ -77,53 +106,42 @@ export function LeadForm({ variant, topic }: { variant: Variant; topic?: string 
     state === "sent"
       ? copy[variant].ok
       : state === "unsent"
-        ? `Nic nie zostało wysłane: formularz nie jest jeszcze podłączony. Napisz na ${site.email} albo zadzwoń ${site.phone}.`
+        ? "Nic nie zostało wysłane: formularz nie jest jeszcze podłączony. Zadzwoń albo napisz:"
         : state === "failed"
-          ? "Nie udało się wysłać. Spróbuj za chwilę albo napisz bezpośrednio na " + site.email + "."
+          ? "Nie udało się wysłać. Spróbuj za chwilę, zadzwoń albo napisz:"
           : "";
 
   return (
-    <form className={`lead lead--${variant}`} onSubmit={onSubmit} noValidate data-endpoint={site.formEndpoint}>
+    <Providers>
+    <form ref={form} className="form" onSubmit={onSubmit} noValidate method="post" action={site.formEndpoint || undefined}>
       {needsName && (
         <TextInput
-          label="Imię i nazwisko"
+          label="Imię"
           value={name}
-          onChange={setName}
+          onChange={edit("name", setName)}
           htmlName="imie"
-          autoComplete="name"
+          autoComplete="given-name"
           isRequired
           width="100%"
           status={errors.name ? { type: "error", message: errors.name } : undefined}
         />
       )}
       <TextInput
-        label="E-mail"
-        type="email"
-        value={email}
-        onChange={setEmail}
-        htmlName="email"
-        autoComplete="email"
-        inputMode="email"
+        label={needsName ? "Telefon albo e-mail" : "E-mail"}
+        type={needsName ? "text" : "email"}
+        value={contact}
+        onChange={edit("contact", setContact)}
+        htmlName={needsName ? "kontakt" : "email"}
+        autoComplete={needsName ? undefined : "email"}
+        inputMode={needsName ? undefined : "email"}
         isRequired
         width="100%"
-        status={errors.email ? { type: "error", message: errors.email } : undefined}
+        status={errors.contact ? { type: "error", message: errors.contact } : undefined}
       />
-      {needsName && (
-        <TextInput
-          label="Telefon"
-          type="tel"
-          value={phone}
-          onChange={setPhone}
-          htmlName="telefon"
-          autoComplete="tel"
-          inputMode="tel"
-          isOptional
-          width="100%"
-        />
-      )}
       {variant === "rozmowa" && (
         <TextInput
-          label="Kiedy Ci pasuje? Na przykład: wtorek po 16"
+          label="Kiedy Ci pasuje?"
+          description="Na przykład: wtorek po 16, najlepiej mailem."
           value={when}
           onChange={setWhen}
           htmlName="termin"
@@ -133,25 +151,29 @@ export function LeadForm({ variant, topic }: { variant: Variant; topic?: string 
       )}
       {needsMessage && (
         <TextArea
-          label={variant === "rozmowa" ? "O czym chcesz porozmawiać?" : "Wiadomość"}
+          label={variant === "rozmowa" ? "O czym porozmawiamy?" : "Co się dzieje?"}
           value={message}
-          onChange={setMessage}
+          onChange={edit("message", setMessage)}
           htmlName="wiadomosc"
-          rows={5}
+          rows={4}
           isRequired
           width="100%"
           status={errors.message ? { type: "error", message: errors.message } : undefined}
         />
       )}
-      <CheckboxInput
-        label="Zgadzam się na przetwarzanie danych, żeby dostać odpowiedź."
+      {asks && <CheckboxInput
+        label={asks}
         value={consent}
-        onChange={setConsent}
+        onChange={(v: boolean) => {
+          setConsent(v);
+          if (errors.consent) setErrors(({ consent: _, ...rest }) => rest);
+        }}
         htmlName="zgoda"
         isRequired
         status={errors.consent ? { type: "error", message: errors.consent } : undefined}
-      />
-      <p className="lead__policy">
+      />}
+      <p className="form__policy">
+        {needsMessage && "Dokumentów na razie nie wysyłaj. "}
         Administrator: Mateusz Jaguszewski. <Link href="/polityka-prywatnosci/">Polityka prywatności</Link>.
       </p>
       <label className="visually-hidden" htmlFor={`${id}-firma`}>
@@ -167,12 +189,28 @@ export function LeadForm({ variant, topic }: { variant: Variant; topic?: string 
         value={honey}
         onChange={(e) => setHoney(e.target.value)}
       />
-      <p className="lead__row">
+      <noscript>
+        <p className="form__help">
+          Formularz wymaga włączonego JavaScriptu. Zadzwoń: <a href={site.phoneHref}>{site.phone}</a> albo napisz: <a href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
+      </noscript>
+      <p className="form__row">
         <Button type="submit" variant="primary" label={copy[variant].submit} isLoading={state === "busy"} />
       </p>
-      <p className="lead__help" role="status" aria-live="polite">
-        {help}
-      </p>
+      <div className="form__help" role="status" aria-live="polite">
+        {help && <p>{help}</p>}
+        {(state === "unsent" || state === "failed") && (
+          <p className="form__reach">
+            <a className="link" href={site.phoneHref}>
+              {site.phone}
+            </a>
+            <a className="link" href={`mailto:${site.email}`}>
+              {site.email}
+            </a>
+          </p>
+        )}
+      </div>
     </form>
+    </Providers>
   );
 }

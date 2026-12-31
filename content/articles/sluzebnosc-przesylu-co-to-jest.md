@@ -1,6 +1,6 @@
 ---
-title: "Służebność przesyłu: co to jest i kiedy należy Ci się wynagrodzenie"
-lead: "Słup albo rura na działce to także roszczenie, o którym mało kto wie."
+title: "Służebność przesyłu: co to jest i kiedy może należeć Ci się wynagrodzenie"
+lead: "Jeśli na Twojej działce stoi słup albo biegnie rura, możesz mieć roszczenie o wynagrodzenie."
 date: "2026-12-04"
 kind: "wpis"
 topic: "Służebność przesyłu"
@@ -13,7 +13,7 @@ Jeśli przez Twoją działkę biegnie linia energetyczna, gazociąg albo wodoci�
 
 Służebność przesyłu to prawo przedsiębiorcy do korzystania z cudzej nieruchomości w zakresie potrzebnym do działania urządzeń przesyłowych: słupów, linii, rur, stacji. Reguluje ją Kodeks cywilny (art. 305¹ i następne). Ustanawia się ją w umowie, a gdy do umowy nie dochodzi, w postępowaniu przed sądem.
 
-## Kiedy właścicielowi należy się wynagrodzenie
+## Kiedy właścicielowi może należeć się wynagrodzenie
 
 Dwie sytuacje są najczęstsze.
 
@@ -28,4 +28,4 @@ Przedsiębiorstwa przesyłowe często podnoszą zarzut zasiedzenia służebnośc
 
 ## Od czego zacząć
 
-Wystarczy numer księgi wieczystej i zdjęcie urządzeń na działce. Resztę dokumentów, w tym mapę i ewentualne decyzje, da się ustalić później. Na bezpłatnej rozmowie wstępnej powiem, czy w Twojej sytuacji warto iść dalej.
+Na rozmowę przygotuj numer księgi wieczystej i zdjęcie urządzeń na działce. Resztę dokumentów, w tym mapę i ewentualne decyzje, da się ustalić później. Na bezpłatnej rozmowie wstępnej powiem, czy mogę się tym zająć i co sprawdzimy na konsultacji.

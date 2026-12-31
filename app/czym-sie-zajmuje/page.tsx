@@ -1,64 +1,48 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
+import { Offer } from "@/components/Offer";
+import { PageHead } from "@/components/PageHead";
 import Link from "next/link";
+import { Pole } from "@/components/Pole";
 import { areas } from "@/content/areas";
-import { bookingHref } from "@/content/site";
 
 export const metadata: Metadata = {
+  ...pageMeta("/czym-sie-zajmuje/"),
   title: "Czym się zajmuję",
   description:
-    "Prawo rodzinne, karne, cywilne, spadkowe, służebność przesyłu, obsługa firm, sprawy administracyjne i upadłość konsumencka. Adwokat w Poznaniu i Olsztynie.",
+    "Prawo rodzinne, karne, cywilne, spadkowe, służebność przesyłu, obsługa firm, sprawy administracyjne i upadłość konsumencka. Adwokat w Poznaniu i Olsztynie.",
 };
 
 export default function AreasPage() {
   return (
     <>
-      <header className="container page-head">
-        <h1>Czym się zajmuję</h1>
-        <p className="lead">Siedem obszarów. Jeśli Twojej sprawy tu nie ma, zapytaj.</p>
-      </header>
-      <section className="container section--s">
-        <ul className="faq">
-          {areas.map((a) => (
-            <li key={a.slug} id={a.slug}>
-              <h3>{a.title}</h3>
-              <div>
-                <p>{a.line}</p>
-                <ul className="prose">
-                  {a.points.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
-                {a.slug === "sluzebnosc-przesylu" && (
-                  <p>
-                    <Link href="/sluzebnosc-przesylu/" className="link">
-                      Więcej o służebności
-                    </Link>
-                  </p>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section className="section--s well">
-        <div className="container offer">
-          <p className="offer__figure">
-            <b>
-              15 <small>min</small>
-            </b>
-            <span>0 zł</span>
-          </p>
-          <div className="offer__text">
-            <h2>Nie wiesz, do którego obszaru należy Twoja sprawa?</h2>
-            <p className="lead">To normalne. Opowiedz, co się dzieje, a ja powiem, czy mogę pomóc i jak.</p>
-            <p className="hero__actions">
-              <Link href={bookingHref} className="btn">
-                Umów bezpłatną rozmowę
-              </Link>
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHead title="Czym się zajmuję" lead="Siedem obszarów. Nie masz dokumentów? Zadzwoń mimo to." />
+      <ul className="fields">
+        {areas.map((a) => (
+          <li key={a.slug} id={a.slug} className={a.slug === "sluzebnosc-przesylu" ? "fields__pole" : undefined}>
+            {a.slug === "sluzebnosc-przesylu" && <Pole className="fields__drawing" />}
+            <h2>{a.title}</h2>
+            <ul>
+              {a.points.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+            <div className="fields__ready">
+              <h3>Na rozmowę przygotuj</h3>
+              <p>{a.ready}</p>
+              {a.slug === "sluzebnosc-przesylu" && (
+                <Link href="/sluzebnosc-przesylu/" className="link">
+                  Więcej o służebności
+                </Link>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <Offer
+        title="Nie wiesz, jaka to dziedzina prawa?"
+        lead="To normalne. Opowiedz, co się dzieje, a ja powiem, czy mogę pomóc i jak."
+      />
     </>
   );
 }

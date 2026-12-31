@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
+import { PageHead } from "@/components/PageHead";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getArticle, getArticles, formatDate } from "@/lib/content";
-import { bookingHref } from "@/content/site";
+import { site, bookingHref } from "@/content/site";
 
 type Params = { slug: string };
 
@@ -14,32 +16,43 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const a = getArticle(slug);
   if (!a) return {};
-  return { title: a.title, description: a.lead };
+  return { ...pageMeta(`/baza-wiedzy/${slug}/`, "article", a.date), title: a.title, description: a.lead };
 }
 
 export default async function ArticlePage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
   const a = getArticle(slug);
   if (!a) notFound();
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: a.title,
+    description: a.lead,
+    datePublished: a.date,
+    inLanguage: "pl",
+    image: `${site.url}/og.jpg`,
+    mainEntityOfPage: `${site.url}/baza-wiedzy/${slug}/`,
+    author: { "@type": "Person", "@id": `${site.url}/#mateusz`, name: site.name },
+    publisher: { "@id": `${site.url}/#kancelaria` },
+  };
   return (
     <>
-      <header className="container page-head">
-        <h1>{a.title}</h1>
-        <p className="lead">{a.lead}</p>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <PageHead title={a.title} lead={a.lead} tone="plain">
         <p className="byline">
           {a.topic}, <time dateTime={a.date}>{formatDate(a.date)}</time>
           {a.status === "szkic" ? ", wersja robocza" : ""}
         </p>
-      </header>
+      </PageHead>
       <section className="container section--s">
-        <div className="cols">
-          <article className="prose cols__main" dangerouslySetInnerHTML={{ __html: a.html }} />
-          <aside className="aside cols__side">
+        <div className="split split--article">
+          <article className="prose" dangerouslySetInnerHTML={{ __html: a.html }} />
+          <aside className="panel panel--walnut">
             <h2>Masz podobną sprawę?</h2>
-            <p>Piętnaście minut bezpłatnej rozmowy wystarczy, żeby powiedzieć, czy warto iść dalej.</p>
+            <p>Rozmowa wstępna trwa do 15 minut i jest bezpłatna.</p>
             <p>
-              <Link href={bookingHref} className="btn">
-                Umów rozmowę
+              <Link href={bookingHref} className="btn btn--light" data-books>
+                Umów bezpłatną rozmowę
               </Link>
             </p>
             <p>
