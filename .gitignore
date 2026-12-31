@@ -39,3 +39,4 @@ Thumbs.db
 .hallmark/*.log
 .hallmark/t.css
 .next-dev.log
+*.tsbuildinfo

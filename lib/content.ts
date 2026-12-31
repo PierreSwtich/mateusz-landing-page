@@ -40,7 +40,8 @@ function readArticle(slug: string): Article | null {
   const file = path.join(DIR, `${slug}.md`);
   if (!fs.existsSync(file)) return null;
   const { data, content } = matter(fs.readFileSync(file, "utf8"));
-  const html = marked.parse(content, { async: false }) as string;
+  // Polish typesetting: a one-letter word never hangs at the end of a line
+  const html = (marked.parse(content, { async: false }) as string).replace(/(?<=[\s(>])([aiouwz]) (?=\S)/gi, "$1\u00a0");
   return {
     slug,
     title: String(data.title ?? slug),

@@ -11,11 +11,13 @@ export function Portrait({
   slot,
   priority = false,
   position = "50% 20%",
+  sizes: sizesAttr = "(min-width: 64rem) 50vw, 100vw",
 }: {
   which: Which;
   slot: string;
   priority?: boolean;
   position?: string;
+  sizes?: string;
 }) {
   const s = sizes[which];
   const base = `/images/mateusz-${which}`;
@@ -23,8 +25,8 @@ export function Portrait({
     <figure className="photo" data-slot={slot} data-alt={`Zdjęcie Mateusza: ${s.alt}`}>
       <img
         src={`${base}.jpg`}
-        srcSet={`${base}-640.webp 640w, ${base}-960.webp 960w, ${base}.jpg ${s.w}w`}
-        sizes="(min-width: 60rem) 50vw, 100vw"
+        srcSet={`${base}-640.webp 640w, ${base}-960.webp 960w, ${base}-${s.w}.webp ${s.w}w`}
+        sizes={sizesAttr}
         width={s.w}
         height={s.h}
         alt={s.alt}

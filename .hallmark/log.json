@@ -1,5 +1,39 @@
 [
  {
+  "prompt": "Redesign of the Jaguszewski law firm site: the first build read as raw, wireframe-like, with weak colour and a poor mobile menu",
+  "shape": "custom, a photograph's light as the page's structure",
+  "theme": "custom",
+  "axes": "dark-light/roman-serif/warm",
+  "hero": "Stage",
+  "nav": "edge-aligned over the photograph",
+  "footer": "letter close with the surname across the page",
+  "imagery": "photographs, the user's own 2 (portraits); one drawn pole",
+  "photos": [],
+  "entry": "the headline in the shadow of his own portrait, the lit floor cutting into the next section",
+  "fingerprint": "Beam|Asymmetric spans|None|Solid|Edge-aligned|One angle",
+  "sections": [
+   "Hero (Stage, seated portrait)",
+   "Accordion (practice areas) beside the walnut panel",
+   "Scene (15 minut, 0 zł, standing portrait)",
+   "Stages climbing the beam",
+   "Pole (easement and knowledge base)",
+   "Split (contact and form)",
+   "Letter close"
+  ],
+  "signature": "the beam, the 24.16 degree edge of light on the floor of his portrait, carried through hero, sections, menu and footer",
+  "waived": [
+   "39b",
+   "80",
+   "85",
+   "49b",
+   "81"
+  ],
+  "job": "book",
+  "date": "2026-12-31",
+  "mode": "redesign",
+  "depth": "full"
+ },
+ {
   "prompt": "Strona kancelarii adwokackiej Mateusza Jaguszewskiego, Poznań i Olsztyn, przystępny język, bezpłatna rozmowa wstępna, baza wiedzy, e-book o służebności przesyłu",
   "shape": "Split Studio",
   "theme": "loom",

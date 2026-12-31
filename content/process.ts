@@ -5,17 +5,17 @@ export const stages = [
   {
     n: 1,
     title: "Rozmowa wstępna",
-    line: "Czy mogę pomóc, jaki pierwszy krok i za ile.",
+    line: "Czy mogę pomóc, co dalej i jakich kosztów się spodziewać.",
   },
   {
     n: 2,
     title: "Konsultacja",
-    line: "Dokumenty, szanse i ryzyka, plan. Ustalamy rozliczenie.",
+    line: "Dokumenty, szanse i ryzyka, plan. Ustalamy rozliczenie.",
   },
   {
     n: 3,
     title: "Prowadzenie sprawy",
-    line: "Pisma, negocjacje, sąd. Wiesz, co się dzieje, zanim zapytasz.",
+    line: "Pisma, negocjacje, sąd. Informuję o każdym ważnym kroku.",
   },
   {
     n: 4,
@@ -27,10 +27,10 @@ export const stages = [
 export const billing = [
   {
     title: "Ryczałt",
-    line: "Kwota za całą sprawę, ustalona z góry. Wiesz, ile zapłacisz.",
+    line: "Kwota za całą sprawę, ustalona z góry.",
   },
   {
     title: "Stawka godzinowa",
-    line: "Gdy zakresu nie da się przewidzieć. Dostajesz zestawienie czasu i działań.",
+    line: "Gdy zakresu nie da się przewidzieć. Dostajesz zestawienie czasu i działań.",
   },
 ] as const;

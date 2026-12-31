@@ -59,7 +59,7 @@ Hallmark Floor 1 wants every colour and font behind a token at `:root`. Astryx w
 npm run dev                dev server on :3000 (Hallmark render lint needs it)
 npm run build              static export to out/
 npm run theme:build        rebuild themes/loom.css after editing themes/loom.ts
-npm run images             web sizes of the photographs in public/images/source
+npm run images             web sizes of the photographs in assets/source, written to public/images
 npm run setup              clone vendor repos, sync skills, validate Hallmark
 npm run skills:sync        re-copy skills from vendor/ (and rewrite astryx-project)
 npm run hallmark:validate  Hallmark refcheck + 51 theme files
